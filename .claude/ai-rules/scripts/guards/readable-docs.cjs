@@ -14,7 +14,8 @@ function checkReadableDoc(filePath, projectDir) {
   const abs = path.resolve(projectDir || process.cwd(), filePath);
   if (SKIP_NAMES.test(path.basename(abs))) return null;
   if (abs.split(/[\\/]+/).slice(0, -1).some((p) => SKIP_DIRS.has(p.toLowerCase()))) return null;
-  if (!fs.existsSync(abs) || fs.readFileSync(abs, 'utf8').includes(OPT_OUT)) return null;
+  // The opt-out counts only on a line of its own, so a doc that mentions it is still checked.
+  if (!fs.existsSync(abs) || /^\s*<!-- no-html -->\s*$/m.test(fs.readFileSync(abs, 'utf8'))) return null;
   const md = path.basename(abs);
   const html = abs.replace(/\.md$/i, '.html');
   const name = path.basename(html);

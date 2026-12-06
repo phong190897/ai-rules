@@ -35,6 +35,11 @@ test('files for tools and agents, opt-outs and non-.md files are skipped', () =>
   assert.equal(checkReadableDoc(undefined, dir), null);
 });
 
+test('the opt-out counts only on a line of its own', () => {
+  const dir = makeRepo({ 'docs/notes.md': '# Notes\nAdd `<!-- no-html -->` to opt out.\n' });
+  assert.match(checkReadableDoc(path.join(dir, 'docs/notes.md'), dir), /notes\.html/);
+});
+
 test('post-tool hook adds the reminder after a Write, and the guard can be switched off', () => {
   const dir = makeRepo({ 'docs/spec.md': '# Spec\n' });
   const input = { hook_event_name: 'PostToolUse', tool_name: 'Write', session_id: 'rd',
