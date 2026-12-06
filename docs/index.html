@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="readable-docs-hub" content="1">
+<title>Tài liệu: ai-rules</title>
+<style>
+  :root { --bg: #f6f5f1; --paper: #fff; --ink: #1d1f23; --muted: #5d6470; --line: #e3e1da; --accent: #2457c5; --accent-soft: #e8eefb;
+    --ok: #1f7a4d; --ok-soft: #e3f3ea; --warn: #9a5b00; --warn-soft: #fbf0dc; --bad: #b3261e; --bad-soft: #fbe6e4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171b; --paper: #1d2026; --ink: #e9eaee; --muted: #9aa2ae; --line: #2e323a; --accent: #7aa2ff; --accent-soft: #1f2a44;
+    --ok: #5cc98f; --ok-soft: #163225; --warn: #f0b75a; --warn-soft: #3a2c14; --bad: #ff8a80; --bad-soft: #3d1d1b; } }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 18px 56px; }
+  h1 { font-size: clamp(26px, 4.5vw, 34px); line-height: 1.15; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 22px; }
+  .group { margin-bottom: 22px; }
+  .group h2 { font-size: 19px; margin: 0 0 4px; }
+  .group > p { color: var(--muted); margin: 0 0 10px; font-size: 15px; }
+  ul.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul.docs a { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: inherit; text-decoration: none; }
+  ul.docs a:hover { border-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .t { font-weight: 600; color: var(--accent); }
+  .s { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .pill { display: inline-block; padding: 0 9px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); white-space: nowrap; color: var(--muted); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+  .date { margin-left: auto; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tài liệu: ai-rules</h1>
+  <p class="lede">Bản tóm tắt dễ đọc của mọi tài liệu, nhóm theo mục tiêu. Bản đầy đủ là file .md cùng tên.</p>
+  <section class="group">
+    <h2>Kiến trúc cho từng repo</h2>
+    <p>Đã xong (PR #4).</p>
+    <ul class="docs">
+      <li><a href="superpowers/plans/2026-11-16-architecture-guidance.html">
+        <div class="row"><span class="t">Kế hoạch: kiến trúc cho từng repo</span><span class="pill">Kế hoạch</span><span class="pill ok">Xong</span><span class="date">2026-11-16</span></div>
+        <div class="s">AI đưa 2–3 kiến trúc, bạn chọn, ghi vào CLAUDE.md; công cụ của stack giữ ranh giới.</div>
+      </a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Plugin ai-rules</h2>
+    <p>Đã xây và kiểm chứng với Claude Code thật; còn vài điểm chưa thử ở cloud.</p>
+    <ul class="docs">
+      <li><a href="superpowers/specs/2026-11-15-ai-rules-plugin-design.html">
+        <div class="row"><span class="t">Thiết kế ai-rules</span><span class="pill">Thiết kế</span><span class="pill ok">Đã duyệt</span><span class="date">2026-11-16</span></div>
+        <div class="s">Một nguồn rules, hooks, skills; mỗi repo giữ bản sao nên chạy cả ở cloud.</div>
+      </a></li>
+      <li><a href="superpowers/plans/2026-11-15-ai-rules-plugin.html">
+        <div class="row"><span class="t">Kế hoạch xây plugin</span><span class="pill">Kế hoạch</span><span class="pill ok">Xong</span><span class="date">2026-11-15</span></div>
+        <div class="s">16 việc từ thư viện nền tới kiểm chứng với Claude Code thật.</div>
+      </a></li>
+      <li><a href="verification.html">
+        <div class="row"><span class="t">Verification against real Claude Code</span><span class="pill">Verification</span><span class="pill ok">9/9 pass</span><span class="date">2026-11-15</span></div>
+        <div class="s">Nine checks pass; cloud, daily sync and worktrees not checked yet.</div>
+      </a></li>
+      <li><a href="known-limitations.html">
+        <div class="row"><span class="t">Known limitations</span><span class="pill">Limitations</span><span class="pill warn">Open</span><span class="date">2026-11-15</span></div>
+        <div class="s">Four hook gaps left on purpose, four things still to verify.</div>
+      </a></li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
