@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "93080bb840e2",
-  "sourceSeq": 7,
+  "sourceVersion": "16aac6506667",
+  "sourceSeq": 8,
   "files": [
     ".claude/ai-rules/architectures.md",
     ".claude/ai-rules/catalog.md",
@@ -31,6 +31,7 @@
     ".claude/skills/ai-rules-handling-failures/SKILL.md",
     ".claude/skills/ai-rules-readable-docs/SKILL.md",
     ".claude/skills/ai-rules-readable-docs/diagrams.md",
+    ".claude/skills/ai-rules-readable-docs/hub-template.html",
     ".claude/skills/ai-rules-readable-docs/template.html",
     ".claude/skills/ai-rules-repo-setup/SKILL.md",
     ".claude/skills/ai-rules-saving-tokens/SKILL.md",
