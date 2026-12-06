@@ -102,6 +102,7 @@ Ba mức: **chặn** (AI không làm được), **hỏi** (bạn bấm đồng �
 | Thêm `.skip`, `.only`, `@ts-ignore`, `eslint-disable`… | Nhắc |
 | Cùng một lệnh khác fail liên tiếp 3 lần | Nhắc |
 | Một lượt vượt 100 lần gọi công cụ | Nhắc |
+| Viết tài liệu `.md` cho người đọc mà thiếu `.html` bên cạnh, `.html` cũ hơn `.md`, hoặc trang chưa có trong mục lục `docs/index.html` (skill `ai-rules-readable-docs`) | Nhắc |
 
 **Giới hạn chạy lại** chỉ đếm lần **fail**, tính theo mỗi tin nhắn của bạn (gửi tin mới thì có ngân sách mới):
 
@@ -120,7 +121,7 @@ Ba mức: **chặn** (AI không làm được), **hỏi** (bạn bấm đồng �
   "mainBranch": "main",
   "guards": { "verify": true, "repeatNudge": true, "turnBudget": true, "testWeakening": true,
               "prCheck": true, "danger": true, "dependencies": true, "config": true,
-              "secrets": true, "commitMsg": true },
+              "secrets": true, "commitMsg": true, "readableDocs": true },
   "verify": {
     "commands": { "e2e": ["npm run e2e"], "test": ["npm test"], "build": [], "lint": [] },
     "e2ePreflight": "node scripts/check-env.js",

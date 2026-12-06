@@ -15,6 +15,7 @@
 - PRs, commits, comments: follow `ai-rules-creating-prs` and `ai-rules-writing-comments`.
 - Architecture: follow the Architecture section of `CLAUDE.md`. Put new code in the module that owns it; ask the user before crossing a module boundary or breaking a dependency rule. Details: `ai-rules-architecture`.
 - No architecture yet: if the Architecture section of `CLAUDE.md` is missing or its `Style:` line is empty, and the task is more than a small fix, propose once to fill it with `ai-rules-architecture`. If the user declines, write `- Style: not decided (user choice)`; never propose when that line is present.
+- Readable docs: when you create or change a Markdown document meant for a person (spec, plan, design doc, report, trial notes, review), create or update `name.html` beside `name.md` in the same turn: a short summary page (about 2 minutes to read) with diagrams and tables, listed in the hub `docs/index.html` by goal. Which files, layout and templates: `ai-rules-readable-docs`.
 - Managed files: never hand-edit files marked "Managed by ai-rules", `.claude/ai-rules.json` or `.claude/settings.json` without the user's approval.
 - Reply in the user's language.
 
