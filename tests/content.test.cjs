@@ -44,6 +44,7 @@ const SKILLS = {
   'ai-rules-architecture': ['architectures.md', 'one at a time', 'two or three', 'the user decides', '## Architecture',
     'Dependency rules:', 'New code:', '## Structure', 'not decided (user choice)', '(target;', 'not in the catalog',
     'verify.commands.lint', 'Monorepo'],
+  'ai-rules-readable-docs': ['template.html', 'diagrams.md', '<!-- no-html -->', 'README', 'same turn', 'Inline SVG'],
 };
 test('architecture catalog has every style in the same shape, plus the boundary tools', () => {
   const f = `${MANAGED}/ai-rules/architectures.md`; const text = fs.readFileSync(f, 'utf8');
