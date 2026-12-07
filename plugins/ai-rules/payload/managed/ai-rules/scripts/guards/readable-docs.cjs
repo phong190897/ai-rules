@@ -46,12 +46,13 @@ function checkReadableDoc(filePath, projectDir) {
   if (/\.html$/i.test(abs)) return hub ? `ai-rules: ${name} is not in the hub yet. ${hub}` : null;
   if (!fs.existsSync(html)) {
     return `ai-rules: ${mdName} is a document for people but has no ${name} beside it. Create it with ${skill} `
-      + `before your final report. ${hub || ''} Skip only if ${mdName} is not meant for a person `
+      + `now, even for a draft (mark it waiting for approval), before you ask the user to review or approve it `
+      + `and before your final report. ${hub || ''} Skip only if ${mdName} is not meant for a person `
       + '(then tell the user, or add a line <!-- no-html --> to it).';
   }
   if (fs.statSync(html).mtimeMs < fs.statSync(md).mtimeMs) {
     return `ai-rules: ${mdName} changed after ${name}. Update ${name} to match (${skill}), and its one-line `
-      + `summary in the hub if it changed, before your final report. ${hub || ''}`.trim();
+      + `summary in the hub if it changed, before you ask for review and before your final report. ${hub || ''}`.trim();
   }
   return hub ? `ai-rules: ${name} is not in the hub yet. ${hub}` : null;
 }

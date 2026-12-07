@@ -11,6 +11,7 @@ test('a human .md without an .html beside it gets a reminder', () => {
   const msg = checkReadableDoc(path.join(dir, 'docs/plan.md'), dir);
   assert.match(msg, /^ai-rules: plan\.md .*plan\.html/);
   assert.match(checkReadableDoc('docs/plan.md', dir), /plan\.html/, 'relative paths resolve against the project');
+  assert.match(msg, /now, even for a draft.*before you ask the user to review or approve/, 'the page does not wait for approval');
 });
 
 test('an .html that is current and in the hub is quiet; an older one asks for an update', () => {
@@ -86,4 +87,5 @@ test('the skill ships a self-contained template and diagram guide; the core rule
   const core = fs.readFileSync(`${MANAGED}/rules/ai-rules-core.md`, 'utf8');
   const shared = core.slice(0, core.indexOf('## Claude Code only'));
   assert.match(shared, /^- Readable docs: .*`ai-rules-readable-docs`/m);
+  assert.match(shared, /^- Readable docs: .*before you ask .*approve.*[Dd]rafts.*waiting for approval/m, 'drafts get a page before approval');
 });
