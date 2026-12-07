@@ -19,7 +19,7 @@ Project description: read `CLAUDE.md`.
 - PRs, commits, comments: follow `ai-rules-creating-prs` and `ai-rules-writing-comments`.
 - Architecture: follow the Architecture section of `CLAUDE.md`. Put new code in the module that owns it; ask the user before crossing a module boundary or breaking a dependency rule. Details: `ai-rules-architecture`.
 - No architecture yet: if the Architecture section of `CLAUDE.md` is missing or its `Style:` line is empty, and the task is more than a small fix, propose once to fill it with `ai-rules-architecture`. If the user declines, write `- Style: not decided (user choice)`; never propose when that line is present.
-- Readable docs: when you create or change a Markdown document meant for a person (spec, plan, design doc, report, trial notes, review), create or update `name.html` beside `name.md` in the same turn: a short summary page (about 2 minutes to read) with diagrams and tables, listed in the hub `docs/index.html` by goal. Which files, layout and templates: `ai-rules-readable-docs`.
+- Readable docs: the HTML page comes first. As soon as you write a design, plan, proposal, report or idea in a Markdown document for a person, create `name.html` beside `name.md` in the same turn, before you ask the user to review or approve it. Drafts and unconfirmed ideas get a page too, marked as waiting for approval; never postpone the page until approval, even if the user or another skill asks to review the `.md`. Update the page in the same turn as every change to the `.md`. The page is a short summary (about 2 minutes to read) with diagrams and tables that help a person picture the problem and the idea, listed in the hub `docs/index.html` by goal. Which files, layout and templates: `ai-rules-readable-docs`.
 - Managed files: never hand-edit files marked "Managed by ai-rules", `.claude/ai-rules.json` or `.claude/settings.json` without the user's approval.
 - Reply in the user's language.
 
@@ -33,7 +33,7 @@ Read the matching file before doing the task.
 | Use when designing or changing server-side code: APIs, data access, background jobs. | `.claude/skills/ai-rules-backend-basics/SKILL.md` |
 | Use when creating a branch or opening a pull request. | `.claude/skills/ai-rules-creating-prs/SKILL.md` |
 | Use when an e2e, test, build or lint command fails, before re-running it. | `.claude/skills/ai-rules-handling-failures/SKILL.md` |
-| Use when creating or editing a Markdown document meant for a person to read (spec, plan, design doc, report, trial or meeting notes, review, proposal), or when a hook says a .md file has no matching .html, a stale one, or one missing from the docs hub. | `.claude/skills/ai-rules-readable-docs/SKILL.md` |
+| Use when creating or editing a Markdown document meant for a person to read (spec, plan, design doc, report, trial or meeting notes, review, proposal, idea), including a draft not yet approved, or when a hook says a .md file has no matching .html, a stale one, or one missing from the docs hub. | `.claude/skills/ai-rules-readable-docs/SKILL.md` |
 | Use when brainstorming, designing, or starting work in a repository: write the project description, pick approved skills, and configure ai-rules for the repo. | `.claude/skills/ai-rules-repo-setup/SKILL.md` |
 | Use when a task involves reading many files, long command output, or many tool calls. | `.claude/skills/ai-rules-saving-tokens/SKILL.md` |
 | Use when code handles user input, authentication, secrets, files, or external requests. | `.claude/skills/ai-rules-security-basics/SKILL.md` |

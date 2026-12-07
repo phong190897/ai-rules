@@ -1,6 +1,6 @@
 ---
 name: ai-rules-readable-docs
-description: Use when creating or editing a Markdown document meant for a person to read (spec, plan, design doc, report, trial or meeting notes, review, proposal), or when a hook says a .md file has no matching .html, a stale one, or one missing from the docs hub.
+description: Use when creating or editing a Markdown document meant for a person to read (spec, plan, design doc, report, trial or meeting notes, review, proposal, idea), including a draft not yet approved, or when a hook says a .md file has no matching .html, a stale one, or one missing from the docs hub.
 ---
 <!-- Managed by ai-rules. Do not edit; overwritten on sync. -->
 
@@ -10,6 +10,25 @@ People lose focus in thousands of words of Markdown. Each human-facing `name.md`
 `name.html` beside it: a short summary page that shows what a person needs to understand and
 decide, with diagrams and tables instead of paragraphs. The `.md` stays the full source for
 detail. All pages of a project are linked from one hub page, grouped by goal.
+
+## When: at once, before approval
+
+A person pictures a problem or an idea far faster from diagrams than from Markdown, and they need
+that most while they are still deciding. So the page is made first, not as a reward for approval.
+
+- Make the page in the same turn as the `.md`, then ask for review or approval, and give the page
+  path with the question.
+- Drafts, proposals and unconfirmed ideas get a page. Status pill: `pill warn`, "waiting for
+  approval" in the page's language (Vietnamese: "Chờ duyệt"), on the page and its hub line.
+- When the user decides, update the pill and the page in that same turn.
+- Another skill that says "ask the user to review the spec or plan" (brainstorming, writing-plans)
+  does not change this: page first, then the question.
+
+| Thought | Reality |
+|---|---|
+| "It is only a draft, it may change" | The page helps the user decide what to change. Make it, edit it later. |
+| "I will make the page after approval" | Then they approve without having seen the picture. Make it now. |
+| "The user only asked to read the .md" | Give both paths. |
 
 ## Which files
 
@@ -28,7 +47,7 @@ The page answers, in this order, and stops:
 2. **Summary box**: 3 to 5 bullets. A reader who stops here knows the goal, the result or
    decision, and what is asked of them.
 3. **At most 5 sections**, each one point with one visual: a diagram, a table, steps, cards or
-   a callout. Section heading states the point ("Hook nhắc khi .html cũ", not "Hook").
+   a callout. A design, plan or idea with a flow, structure or before/after has at least one diagram. Section heading states the point ("Hook nhắc khi .html cũ", not "Hook").
    Text per section: at most 2 sentences around the visual.
 4. **Footer**: link to the `.md` for the full detail, and the update date.
 
